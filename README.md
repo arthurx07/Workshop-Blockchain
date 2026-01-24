@@ -22,7 +22,7 @@ In this workshop, you will learn how to:
 1.1- Clone this GitHub repository
 
 ```bash
-git clone https://github.com/TheMatrix97/Workshop-Blockchain.git
+git clone https://github.com/mcatrisse/Workshop-Blockchain.git
 ```
 
 1.2- Install the `npm` dependencies already defined in [./package.json](./package.json)
