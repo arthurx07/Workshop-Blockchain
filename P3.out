@@ -1,0 +1,83 @@
+npx hardhat console --network localhost
+npm notice run labblockchaineth@1.0.0 npx
+npm notice run 'hardhat' console --network localhost
+Welcome to Node.js v26.13.1.
+Type ".help" for more information.
+> const Box = await ethers.getContractFactory('Box');
+undefined
+> const box = Box.attach('0x5FbDB2315678afecb367f032d93F642f64180aa3'); // Replace with your contract address
+undefined
+> await box.store(33); // Store a value
+ContractTransactionResponse {
+  provider: HardhatEthersProvider {
+    _hardhatProvider: LazyInitializationProviderAdapter {
+      _providerFactory: [AsyncFunction (anonymous)],
+      provider: [BackwardsCompatibilityProviderAdapter],
+      _emitter: [EventEmitter],
+      _initializingPromise: [Promise]
+    },
+    _networkName: 'localhost',
+    _blockListeners: [],
+    _transactionHashListeners: Map(0) {},
+    _eventListeners: []
+  },
+  blockNumber: 2,
+  blockHash: '0x920b99dcdd40832c89e5a9ca49ae5a202357107abf90f17943e3f33f0340e566',
+  index: undefined,
+  hash: '0x24445babf33c662fb07f23d241a5d714505c33f1f56d7ae4eb4fbeb63e21cf36',
+  type: 2,
+  to: '0x5FbDB2315678afecb367f032d93F642f64180aa3',
+  from: '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266',
+  nonce: 1,
+  gasLimit: 60000000n,
+  gasPrice: 969819064n,
+  maxPriorityFeePerGas: 232421875n,
+  maxFeePerGas: 969819064n,
+  maxFeePerBlobGas: null,
+  data: '0x6057361d0000000000000000000000000000000000000000000000000000000000000021',
+  value: 0n,
+  chainId: 31337n,
+  signature: Signature { r: 0xfc1bda717926da264fe7a6dfd92200ed4298c1cb96630331179d44298269c05b, s: 0x648f7de06b21c3e6cadc5dc68dc3ad30876a787f114ab0481d30aac9a51d8f17, v: 28 },
+  accessList: [],
+  blobVersionedHashes: null,
+  authorizationList: null
+}
+> await box.retrieve(); // Retrieve the value
+33n
+> await ethers.provider.getBlock('latest');
+Block {
+  provider: HardhatEthersProvider {
+    _hardhatProvider: LazyInitializationProviderAdapter {
+      _providerFactory: [AsyncFunction (anonymous)],
+      provider: [BackwardsCompatibilityProviderAdapter],
+      _emitter: [EventEmitter],
+      _initializingPromise: [Promise]
+    },
+    _networkName: 'localhost',
+    _blockListeners: [],
+    _transactionHashListeners: Map(0) {},
+    _eventListeners: []
+  },
+  number: 2,
+  hash: '0x920b99dcdd40832c89e5a9ca49ae5a202357107abf90f17943e3f33f0340e566',
+  timestamp: 1796986742,
+  parentHash: '0xe21b889ce1aecd66fca2c973970220bb31cfd2154528cc2a61a4f53ab03061da',
+  parentBeaconBlockRoot: undefined,
+  nonce: '0x0000000000000000',
+  difficulty: 0n,
+  gasLimit: 60000000n,
+  gasUsed: 44938n,
+  stateRoot: undefined,
+  receiptsRoot: undefined,
+  transactionsRoot: undefined,
+  blobGasUsed: undefined,
+  excessBlobGas: undefined,
+  miner: '0xC014BA5EC014ba5ec014Ba5EC014ba5Ec014bA5E',
+  prevRandao: null,
+  extraData: '0x',
+  baseFeePerGas: 766276792n
+}
+> (await ethers.provider.getBlock('latest')).transactions
+[
+  '0x24445babf33c662fb07f23d241a5d714505c33f1f56d7ae4eb4fbeb63e21cf36'
+]
